@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ASOY STORE | Premium Game Accounts</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0f0f13',
+                        darker: '#050505',
+                        card: '#1a1a20',
+                        neon: 'var(--color-neon)', 
+                        silver: '#c0c0c0',
+                        sold: '#ff3333'
+                    },
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animate.css & GSAP -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+        /* ==================== THEME ENGINE ==================== */
+        :root {
+            --color-neon: #00e5ff;
+            --glow-1: rgba(0, 229, 255, 0.15);
+            --glow-2: rgba(37, 99, 235, 0.15);
+            --welcome-gradient: linear-gradient(to right, #00e5ff, #ffffff);
+            --logo-glow: rgba(0, 229, 255, 0.3);
+        }
+
+        body.admin-mode {
+            --color-neon: #cbd5e1; /* Silver Premium */
+            --glow-1: rgba(203, 213, 225, 0.12);
+            --glow-2: rgba(148, 163, 184, 0.12);
+            --welcome-gradient: linear-gradient(to right, #f1f5f9, #94a3b8);
+            --logo-glow: rgba(203, 213, 225, 0.3);
+        }
+
+        /* ==================== BASE STYLES ==================== */
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.5s ease;
+        }
+
+        .glass-nav {
+            background: rgba(15, 15, 19, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .product-card {
+            transform: translateZ(0); 
+            will-change: transform, box-shadow;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+        }
+        
+        @media (hover: hover) {
+            .product-card:hover {
+                transform: translateY(-8px) translateZ(0);
+                box-shadow: 0 10px 25px var(--glow-1);
+                border-color: var(--color-neon);
+            }
+        }
+
+        .sold-out-img { filter: grayscale(100%); opacity: 0.6; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+        .welcome-text { background: var(--welcome-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glow-bg-neon { background: radial-gradient(circle, var(--glow-1) 0%, rgba(5,5,5,0) 70%); transition: background 1s ease; }
+        .glow-bg-blue { background: radial-gradient(circle, var(--glow-2) 0%, rgba(5,5,5,0) 70%); transition: background 1s ease; }
+
+        /* Opening Progress */
+        @keyframes progressLoading { 0% { width: 0%; } 100% { width: 100%; } }
+        .animate-progress { animation: progressLoading 4.5s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+        .logo-glow { box-shadow: 0 0 30px var(--logo-glow); }
+    </style>
+</head>
+<body class="selection:bg-neon selection:text-darker overflow-hidden">
+
+    <!-- OPENING SCREEN (6 DETIK) - DIJAMIN ANTI STUCK -->
+    <div id="openingScreen" class="fixed inset-0 z-[99999] bg-darker flex flex-col items-center justify-center transition-opacity duration-1000">
+        <img src="https://i.ibb.co.com/DD3PbqrD/image.png" class="w-28 h-28 md:w-36 md:h-36 rounded-[15px] animate__animated animate__pulse animate__infinite logo-glow mb-8 object-cover border border-gray-700">
+        <h1 class="text-3xl md:text-5xl font-extrabold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-silver to-gray-500 animate__animated animate__fadeInUp">
+            ASOY <span class="text-neon">STORE</span>
+        </h1>
+        <div class="mt-10 w-48 md:w-64 h-1.5 bg-gray-800 rounded-full overflow-hidden">
+            <div class="h-full bg-neon animate-progress"></div>
+        </div>
+        <p class="text-gray-500 text-[10px] mt-3 uppercase tracking-widest animate__animated animate__fadeIn animate__delay-1s">Memuat Toko...</p>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full z-50 glass-nav top-0 transform-gpu">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <img src="https://i.ibb.co.com/DD3PbqrD/image.png" style="border-radius: 15px;" class="w-10 h-10 md:w-12 md:h-12 object-cover border border-gray-700 shadow-md">
+                    <span class="font-bold text-xl md:text-2xl tracking-wider text-white">ASOY <span class="text-neon transition-colors duration-500">STORE</span></span>
+                </div>
+                <div class="hidden md:flex flex-1 max-w-md mx-8">
+                    <div class="relative w-full">
+                        <input type="text" id="searchInput" placeholder="Cari akun idamanmu..." class="w-full bg-dark border border-gray-700 text-white rounded-xl py-2 pl-4 pr-10 focus:outline-none focus:border-neon transition-colors">
+                        <i class="fa-solid fa-search absolute right-4 top-3 text-gray-400"></i>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <button onclick="openModal('loginModal')" class="w-10 h-10 rounded-xl bg-dark border border-gray-700 flex items-center justify-center text-gray-400 active:scale-95 transition-transform hover:border-neon hover:text-neon">
+                        <i class="fa-solid fa-gear"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="md:hidden pb-4">
+                <div class="relative w-full">
+                    <input type="text" id="searchInputMobile" placeholder="Cari akun..." class="w-full bg-dark border border-gray-700 text-white rounded-xl py-2 pl-4 pr-10 focus:outline-none focus:border-neon transition-colors">
+                    <i class="fa-solid fa-search absolute right-4 top-3 text-gray-400"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="pt-32 pb-12 md:pt-40 md:pb-20 px-4 text-center relative overflow-hidden transform-gpu">
+        <div class="absolute top-0 left-0 w-full md:w-1/2 h-full glow-bg-neon -z-10 animate-pulse" style="animation-duration: 4s;"></div>
+        <div class="absolute bottom-0 right-0 w-full md:w-1/2 h-full glow-bg-blue -z-10 animate-pulse" style="animation-duration: 5s;"></div>
+        
+        <div class="max-w-3xl mx-auto relative z-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-gray-800 border border-gray-700 text-neon text-[10px] md:text-xs font-bold mb-4 tracking-widest transition-colors duration-500">AMAN 100%</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 leading-tight">
+                <span class="text-neon transition-colors duration-500">STOCK STOCK ASOY</span>
+            </h1>
+            <p class="text-gray-400 text-sm md:text-lg mb-8 max-w-xl mx-auto">Stock stock akun atau lainnya.</p>
+            <a href="#katalog" class="inline-flex items-center gap-2 bg-white text-darker font-bold py-3 px-8 rounded-full active:scale-95 transition-transform hover:shadow-lg">
+                Lihat Katalog <i class="fa-solid fa-arrow-down"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- KATALOG -->
+    <main id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+        <div class="flex items-center gap-2 mb-6">
+            <i class="fa-solid fa-fire text-neon text-xl transition-colors duration-500"></i>
+            <h2 class="text-xl md:text-2xl font-bold">Ready Stock</h2>
+            <div class="ml-auto text-xs text-gray-500 bg-dark px-3 py-1 rounded-full border border-gray-800"><span id="total-active">0</span> Item</div>
+        </div>
+        <div id="activeProducts" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6"></div>
+        <div id="emptyActive" class="hidden text-center py-12 bg-dark rounded-xl border border-gray-800">
+            <i class="fa-solid fa-box-open text-4xl text-gray-700 mb-2"></i><p class="text-gray-500 text-sm">Belum ada akun.</p>
+        </div>
+    </main>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mb-16">
+        <div class="flex items-center gap-2 mb-6 border-t border-gray-800 pt-8">
+            <i class="fa-solid fa-clock-rotate-left text-gray-400 text-xl"></i><h2 class="text-xl md:text-2xl font-bold text-gray-300">History / Sold Out</h2>
+        </div>
+        <div id="soldProducts" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6 opacity-80"></div>
+    </section>
+
+    <!-- ==================== MODALS & OVERLAYS ==================== -->
+
+    <!-- CUSTOM ALERT MODAL -->
+    <div id="customDialog" class="fixed inset-0 bg-black/80 z-[300] hidden flex items-center justify-center backdrop-blur-sm transform-gpu transition-opacity">
+        <div class="bg-card border border-gray-700 p-6 rounded-2xl w-[85%] max-w-sm text-center shadow-xl transform-gpu animate__animated animate__zoomIn animate__faster">
+            <i class="fa-solid fa-circle-exclamation text-3xl text-neon mb-4 transition-colors"></i>
+            <h3 id="dialogMessage" class="text-white text-sm md:text-base font-medium mb-6">Pesan Disini</h3>
+            <div class="flex gap-3 justify-center">
+                <button id="btnDialogCancel" class="hidden px-5 py-2 rounded-xl bg-dark border border-gray-700 text-gray-300 font-bold active:scale-95 transition-transform text-sm">Batal</button>
+                <button id="btnDialogOk" class="px-5 py-2 rounded-xl bg-neon text-darker font-bold active:scale-95 transition-transform text-sm transition-colors">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. LOGIN ADMIN MODAL -->
+    <div id="loginModal" class="fixed inset-0 bg-black/80 z-[100] hidden flex items-center justify-center backdrop-blur-sm transform-gpu">
+        <div id="loginBox" class="bg-card border border-gray-700 p-6 md:p-8 rounded-2xl w-[90%] max-w-sm relative shadow-xl transform-gpu animate__animated animate__zoomIn animate__faster">
+            <button onclick="closeModal('loginModal')" class="absolute top-4 right-4 text-gray-500 hover:text-white p-2"><i class="fa-solid fa-xmark"></i></button>
+            <div class="text-center mb-6">
+                <i class="fa-solid fa-user-shield text-3xl text-neon mb-2 transition-colors duration-500"></i>
+                <h3 class="text-xl font-bold">Admin Portal</h3>
+            </div>
+            <div class="space-y-4">
+                <input type="text" id="adminUser" class="w-full bg-dark border border-gray-700 rounded-xl p-3 text-white focus:border-neon outline-none text-sm transition-colors" placeholder="Username">
+                <input type="password" id="adminPass" class="w-full bg-dark border border-gray-700 rounded-xl p-3 text-white focus:border-neon outline-none text-sm transition-colors" placeholder="Password">
+                <p id="loginErrorMsg" class="text-sold text-xs text-center font-semibold hidden">Kredensial Tidak Valid!</p>
+                <button onclick="handleLogin()" class="w-full bg-white text-darker font-bold rounded-xl py-3 active:scale-95 transition-transform text-sm mt-2">LOGIN MASUK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. WELCOME ADMIN OVERLAY -->
+    <div id="welcomeOverlay" class="fixed inset-0 bg-black z-[200] hidden flex flex-col items-center justify-center transform-gpu">
+        <div id="welcomeContent" class="text-center opacity-0 scale-75 transform-gpu">
+            <i class="fa-solid fa-check-circle text-5xl md:text-7xl text-neon mb-4 transition-colors duration-500"></i>
+            <h1 class="text-5xl md:text-8xl font-extrabold welcome-text mb-1 tracking-widest">SUKSES</h1>
+        </div>
+    </div>
+
+    <!-- 3. DASHBOARD ADMIN -->
+    <div id="adminModal" class="fixed inset-0 bg-darker z-[100] hidden overflow-y-auto transform-gpu">
+        <div class="min-h-screen px-2 md:px-4 py-4 md:py-8 flex flex-col items-center">
+            <div class="bg-card border border-gray-800 rounded-2xl w-full max-w-6xl p-4 md:p-6 relative">
+                <div class="flex justify-between items-center mb-6 border-b border-gray-800 pb-4">
+                    <div class="flex items-center gap-2 md:gap-3">
+                        <div class="w-10 h-10 bg-neon rounded-lg flex items-center justify-center text-darker transition-colors duration-500"><i class="fa-solid fa-bolt"></i></div>
+                        <div><h2 class="text-lg md:text-xl font-bold text-white">Dashboard Admin</h2></div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="logoutAdmin()" class="px-3 py-1.5 bg-dark border border-gray-700 rounded-lg text-xs font-bold hover:bg-gray-800"><i class="fa-solid fa-power-off"></i> Logout</button>
+                        <button onclick="closeModal('adminModal')" class="w-8 h-8 bg-dark border border-gray-700 rounded-lg text-gray-400 flex items-center justify-center hover:bg-gray-800"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-1 bg-dark p-4 md:p-5 rounded-xl border border-gray-800 h-fit">
+                        <h3 class="font-bold text-sm md:text-base mb-4 text-neon transition-colors" id="formTitle">Tambah Akun Baru</h3>
+                        <input type="hidden" id="editProductId">
+                        <div class="space-y-3">
+                            <input type="text" id="prodCat" list="categoryOptions" class="w-full bg-card border border-gray-700 rounded-lg p-2.5 text-sm text-white focus:border-neon outline-none transition-colors" placeholder="Ketik Kategori (Mis: Dota 2)">
+                            <datalist id="categoryOptions">
+                                <option value="Mobile Legends"></option><option value="Free Fire"></option><option value="PUBG Mobile"></option><option value="Valorant"></option>
+                            </datalist>
+                            <input type="text" id="prodName" class="w-full bg-card border border-gray-700 rounded-lg p-2.5 text-sm text-white focus:border-neon outline-none transition-colors" placeholder="Nama Akun Spesifik">
+                            <input type="text" id="prodImg" class="w-full bg-card border border-gray-700 rounded-lg p-2.5 text-sm text-white focus:border-neon outline-none transition-colors" placeholder="Link URL Gambar Cover">
+                            <input type="number" id="prodPrice" class="w-full bg-card border border-gray-700 rounded-lg p-2.5 text-sm text-white focus:border-neon outline-none transition-colors" placeholder="Harga (Rp)">
+                            <input type="url" id="prodLink" class="w-full bg-card border border-neon rounded-lg p-2.5 text-sm text-white focus:border-neon outline-none transition-colors" placeholder="Link Tujuan Pembayaran (Wajib)">
+                            
+                            <button onclick="saveProduct()" class="w-full bg-neon text-darker font-bold rounded-lg py-2.5 text-sm mt-2 active:scale-95 transition-transform transition-colors" id="btnSaveProd">Simpan Produk</button>
+                            <button onclick="resetForm()" class="w-full bg-dark border border-gray-700 text-gray-300 font-bold rounded-lg py-2.5 text-sm hidden active:scale-95 transition-transform" id="btnCancelEdit">Batal Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2">
+                        <div class="bg-dark rounded-xl border border-gray-800 overflow-hidden">
+                            <div class="overflow-x-auto max-h-[450px]">
+                                <table class="w-full text-left border-collapse whitespace-nowrap text-sm">
+                                    <thead class="sticky top-0 bg-card z-10 border-b border-gray-800">
+                                        <tr class="text-gray-400 text-xs">
+                                            <th class="p-3">Info Akun</th>
+                                            <th class="p-3">Harga</th>
+                                            <th class="p-3">Status</th>
+                                            <th class="p-3 text-right">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminProductList" class="divide-y divide-gray-800"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. MODAL CHECKOUT -->
+    <div id="checkoutModal" class="fixed inset-0 bg-black/80 z-[110] hidden flex items-center justify-center backdrop-blur-sm transform-gpu">
+        <div class="bg-card border border-gray-700 rounded-2xl w-[90%] max-w-md overflow-hidden relative transform-gpu opacity-0 scale-95 transition-all duration-300" id="checkoutBox">
+            <button onclick="closeModal('checkoutModal')" class="absolute top-3 right-3 text-white z-10 bg-black/50 rounded-full w-8 h-8 flex items-center justify-center p-0 hover:bg-red-600 transition-colors"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="h-32 md:h-40 bg-dark relative">
+                <img id="coImg" src="" alt="" class="w-full h-full object-cover opacity-70" loading="lazy">
+                <div class="absolute inset-0 bg-gradient-to-t from-card to-transparent"></div>
+                <span id="coCat" class="absolute bottom-3 left-4 bg-dark/80 text-[10px] px-2 py-1 rounded-md font-semibold text-gray-300 border border-gray-700">Kategori</span>
+            </div>
+            
+            <div class="p-5 relative">
+                <h3 id="coName" class="text-base md:text-lg font-bold mb-1 line-clamp-2 leading-tight">Nama Produk</h3>
+                <p class="text-neon font-bold text-xl mb-4 transition-colors" id="coPrice">Rp 0</p>
+                
+                <div class="bg-dark border border-gray-800 rounded-xl p-4 mb-5">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-gray-400 text-xs md:text-sm">Jumlah (Qty)</span>
+                        <div class="flex items-center gap-1 bg-card border border-gray-700 rounded-lg p-1">
+                            <button onclick="updateQty(-1)" class="w-7 h-7 rounded bg-dark flex items-center justify-center active:scale-90 transition-transform"><i class="fa-solid fa-minus text-[10px]"></i></button>
+                            <input type="number" id="coQty" value="1" min="1" class="w-8 text-center bg-transparent border-none focus:outline-none font-bold text-white text-sm" readonly>
+                            <button onclick="updateQty(1)" class="w-7 h-7 rounded bg-dark flex items-center justify-center active:scale-90 transition-transform"><i class="fa-solid fa-plus text-[10px]"></i></button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center border-t border-gray-800 pt-3">
+                        <span class="text-xs md:text-sm text-gray-400">Total Harga</span>
+                        <span id="coTotal" class="font-bold text-lg md:text-xl text-white transform-gpu will-change-transform">Rp 0</span>
+                    </div>
+                </div>
+
+                <button onclick="processCheckout()" class="w-full bg-white text-darker font-bold rounded-xl py-3 active:scale-95 transition-transform flex items-center justify-center gap-2 text-sm md:text-base hover:bg-gray-200">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Lanjut Pembayaran
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <!-- KODE INI DIJAMIN ANTI STUCK - TIDAK BUTUH KONEKSI MODULE LUAR -->
+    <script>
+        const isMobile = window.innerWidth <= 768;
+        const DB_KEY = 'asoy_products_v7_realtime';
+        
+        // --- 1. OPENING ANIMATION (PASTI TERBUKA) ---
+        window.addEventListener('load', () => {
+            const opScreen = document.getElementById('openingScreen');
+            // Pasti terbuka setelah 5 detik, tidak peduli error apapun
+            setTimeout(() => {
+                opScreen.style.opacity = '0';
+                setTimeout(() => {
+                    opScreen.style.display = 'none';
+                    document.body.classList.remove('overflow-hidden');
+                }, 1000);
+            }, 5000); 
+        });
+
+        // --- 2. DATABASE & REAL-TIME SYNC ---
+        let products = JSON.parse(localStorage.getItem(DB_KEY)) || [];
+
+        // Data awal jika web baru pertama kali dibuka
+        if(products.length === 0) {
+            products = [
+                { id: 'PROD-1', name: 'Akun MLBB Mythic Glory 100 Stars', price: 250000, category: 'Mobile Legends', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=400', isSold: false, targetLink: 'https://wa.me/6281234567890?text=Halo+mau+beli+MLBB' },
+                { id: 'PROD-2', name: 'Sultan FF Bundle Cobra', price: 400000, category: 'Free Fire', img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&q=80&w=400', isSold: false, targetLink: 'https://wa.me/6281234567890' },
+                { id: 'PROD-3', name: 'PUBG M4 Glacier Lvl 7', price: 850000, category: 'PUBG Mobile', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=400', isSold: true, targetLink: 'https://wa.me/6281234567890' }
+            ];
+            localStorage.setItem(DB_KEY, JSON.stringify(products));
+        }
+
+        function saveData() { 
+            localStorage.setItem(DB_KEY, JSON.stringify(products)); 
+        }
+
+        // KUNCI REAL-TIME: Jika admin ubah di Tab lain, Tab ini otomatis update (Pseudo Real-time)
+        window.addEventListener('storage', (e) => {
+            if (e.key === DB_KEY) {
+                products = JSON.parse(e.newValue);
+                renderFrontend();
+                if(!document.getElementById('adminModal').classList.contains('hidden')) {
+                    renderAdminTable();
+                }
+            }
+        });
+
+        // --- CUSTOM ALERTS ---
+        function showAlert(msg) {
+            document.getElementById('dialogMessage').innerText = msg;
+            document.getElementById('btnDialogCancel').classList.add('hidden');
+            document.getElementById('customDialog').classList.remove('hidden');
+            document.getElementById('btnDialogOk').onclick = () => document.getElementById('customDialog').classList.add('hidden');
+        }
+
+        function showConfirm(msg, callback) {
+            document.getElementById('dialogMessage').innerText = msg;
+            document.getElementById('btnDialogCancel').classList.remove('hidden');
+            document.getElementById('customDialog').classList.remove('hidden');
+            
+            document.getElementById('btnDialogCancel').onclick = () => document.getElementById('customDialog').classList.add('hidden');
+            document.getElementById('btnDialogOk').onclick = () => {
+                document.getElementById('customDialog').classList.add('hidden');
+                callback();
+            };
+        }
+
+        let selectedProduct = null;
+        let failCount = 0;
+        const errorAnimations = ['animate__shakeX','animate__wobble','animate__tada','animate__rubberBand','animate__swing','animate__headShake','animate__flipInX','animate__jello'];
+        function formatRp(angka) { return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka); }
+
+        // --- RENDER FRONTEND ---
+        function renderFrontend(filterText = '') {
+            const actContainer = document.getElementById('activeProducts');
+            const sldContainer = document.getElementById('soldProducts');
+            actContainer.innerHTML = ''; sldContainer.innerHTML = '';
+            
+            let filtered = products.filter(p => p.name.toLowerCase().includes(filterText.toLowerCase()));
+            const activeList = filtered.filter(p => !p.isSold);
+            const soldList = filtered.filter(p => p.isSold);
+
+            document.getElementById('total-active').innerText = activeList.length;
+
+            if(activeList.length === 0) {
+                document.getElementById('emptyActive').classList.remove('hidden');
+            } else {
+                document.getElementById('emptyActive').classList.add('hidden');
+                activeList.forEach(p => actContainer.innerHTML += createCardHTML(p, false));
+            }
+
+            if(soldList.length === 0) {
+                sldContainer.parentElement.style.display = 'none';
+            } else {
+                sldContainer.parentElement.style.display = 'block';
+                soldList.forEach(p => sldContainer.innerHTML += createCardHTML(p, true));
+            }
+        }
+
+        function createCardHTML(p, isSold) {
+            const status = isSold ? `<div class="absolute top-2 right-2 bg-sold text-white text-[9px] px-2 py-0.5 rounded shadow">TERJUAL</div>` 
+                                  : `<div class="absolute top-2 right-2 bg-dark/80 text-[9px] text-neon px-2 py-0.5 rounded border border-neon/30 transition-colors">Ready</div>`;
+            const action = isSold ? "" : `onclick="openCheckout('${p.id}')"`;
+            const btn = isSold ? "bg-darker text-gray-600 border border-gray-800" : "bg-dark border border-gray-700 text-white active:bg-white active:text-darker";
+
+            return `
+                <div class="bg-card border border-gray-800 rounded-xl overflow-hidden ${isSold ? '' : 'product-card cursor-pointer'} transform-gpu will-change-transform" ${action}>
+                    <div class="h-28 md:h-36 overflow-hidden relative bg-dark">
+                        <img src="${p.img}" alt="Game" loading="lazy" class="w-full h-full object-cover ${isSold ? 'sold-out-img' : ''}" onerror="this.src='https://via.placeholder.com/400'">
+                        ${status}
+                    </div>
+                    <div class="p-3 md:p-4">
+                        <div class="text-[9px] text-gray-400 mb-1">${p.category}</div>
+                        <h3 class="font-bold text-xs md:text-sm mb-1 line-clamp-2 h-8 md:h-10 text-white ${isSold ? 'text-gray-500' : ''}">${p.name}</h3>
+                        <div class="text-sm md:text-lg font-bold mb-3 ${isSold ? 'text-gray-600 line-through' : 'text-neon transition-colors'}">${formatRp(p.price)}</div>
+                        <button class="w-full py-2 rounded-lg text-[10px] md:text-xs font-bold transition-colors ${btn}">${isSold ? 'HABIS' : 'BELI SEKARANG'}</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => renderFrontend(e.target.value));
+        document.getElementById('searchInputMobile').addEventListener('input', (e) => renderFrontend(e.target.value));
+
+        // --- MODAL & LOGIC ---
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            if(id === 'checkoutModal') gsap.to(document.getElementById('checkoutBox'), { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.5)" });
+        }
+
+        function closeModal(id) {
+            if(id === 'checkoutModal') {
+                gsap.to(document.getElementById('checkoutBox'), { scale: 0.95, opacity: 0, duration: 0.2, onComplete: () => document.getElementById(id).classList.add('hidden') });
+            } else {
+                document.getElementById(id).classList.add('hidden');
+                if(id === 'loginModal') {
+                    document.getElementById('loginErrorMsg').classList.add('hidden');
+                    document.getElementById('loginBox').classList.remove(...errorAnimations);
+                }
+            }
+        }
+
+        function handleLogin() {
+            const user = document.getElementById('adminUser').value;
+            const pass = document.getElementById('adminPass').value;
+            const box = document.getElementById('loginBox');
+            
+            if(user === 'ASOYnoy' && pass === 'DDHANZZ') {
+                closeModal('loginModal');
+                document.getElementById('adminUser').value = ''; document.getElementById('adminPass').value = '';
+                showWelcomeAdmin();
+                document.body.classList.add('admin-mode');
+            } else {
+                document.getElementById('loginErrorMsg').classList.remove('hidden');
+                box.classList.remove(...errorAnimations, 'animate__zoomIn');
+                void box.offsetWidth; 
+                box.classList.add(errorAnimations[failCount]);
+                failCount = (failCount + 1) % errorAnimations.length;
+            }
+        }
+
+        function showWelcomeAdmin() {
+            const overlay = document.getElementById('welcomeOverlay');
+            const content = document.getElementById('welcomeContent');
+            overlay.classList.remove('hidden');
+            gsap.to(content, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.5)" });
+            setTimeout(() => {
+                gsap.to(content, { opacity: 0, scale: 1.1, duration: 0.4, ease: "power1.in", onComplete: () => {
+                    overlay.classList.add('hidden');
+                    openModal('adminModal');
+                    renderAdminTable();
+                }});
+            }, 2500);
+        }
+
+        function logoutAdmin() { 
+            closeModal('adminModal'); 
+            document.body.classList.remove('admin-mode');
+        }
+
+        // --- ADMIN CRUD ---
+        function renderAdminTable() {
+            const tbody = document.getElementById('adminProductList');
+            tbody.innerHTML = '';
+            products.forEach(p => {
+                const btnSold = p.isSold 
+                    ? `<button onclick="toggleSold('${p.id}')" class="px-2 py-1 bg-green-900/50 text-green-400 rounded text-[10px] mr-1" title="Aktifkan"><i class="fa-solid fa-rotate-left"></i></button>`
+                    : `<button onclick="toggleSold('${p.id}')" class="px-2 py-1 bg-sold/20 text-sold rounded text-[10px] mr-1" title="Tandai Terjual"><i class="fa-solid fa-check-double"></i></button>`;
+
+                tbody.innerHTML += `
+                    <tr class="hover:bg-gray-800/30">
+                        <td class="p-3 border-b border-gray-800">
+                            <div class="flex items-center gap-2">
+                                <img src="${p.img}" class="w-8 h-8 rounded object-cover" loading="lazy" onerror="this.src='https://via.placeholder.com/50'">
+                                <div>
+                                    <div class="w-28 md:w-40 truncate text-xs text-white">${p.name}</div>
+                                    <a href="${p.targetLink}" target="_blank" class="text-[9px] text-blue-400 hover:underline"><i class="fa-solid fa-link"></i> Cek Link</a>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="p-3 border-b border-gray-800 text-xs">${formatRp(p.price)}</td>
+                        <td class="p-3 border-b border-gray-800 text-[10px]">${p.isSold ? '<span class="text-sold">Terjual</span>' : '<span class="text-green-400">Aktif</span>'}</td>
+                        <td class="p-3 border-b border-gray-800 text-right whitespace-nowrap">
+                            ${btnSold}
+                            <button onclick="editProduct('${p.id}')" class="px-2 py-1 bg-blue-900/50 text-blue-400 rounded text-[10px] mr-1" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                            <button onclick="deletePermanent('${p.id}')" class="px-2 py-1 bg-red-900/50 text-red-400 rounded text-[10px]" title="Hapus Permanen"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function toggleSold(id) {
+            let p = products.find(x => String(x.id) === String(id));
+            if(p) { p.isSold = !p.isSold; saveData(); renderAdminTable(); renderFrontend(); }
+        }
+
+        function deletePermanent(id) {
+            showConfirm("Yakin ingin menghapus produk ini SECARA PERMANEN?", () => {
+                products = products.filter(p => String(p.id) !== String(id));
+                saveData(); renderAdminTable(); renderFrontend();
+                showAlert("✅ Produk sukses dihapus permanen.");
+            });
+        }
+
+        function saveProduct() {
+            const id = document.getElementById('editProductId').value;
+            const name = document.getElementById('prodName').value;
+            const cat = document.getElementById('prodCat').value;
+            const price = document.getElementById('prodPrice').value;
+            const img = document.getElementById('prodImg').value;
+            let link = document.getElementById('prodLink').value;
+
+            if(!name || !cat || !price || !img || !link) return showAlert('PENTING: Semua data termasuk LINK TUJUAN wajib diisi!');
+            if (!/^https?:\/\//i.test(link)) link = 'https://' + link;
+
+            if(id) {
+                let idx = products.findIndex(p => String(p.id) === String(id));
+                if(idx > -1) products[idx] = { ...products[idx], name, category: cat, price: parseInt(price), img, targetLink: link };
+            } else {
+                let newId = 'PROD-' + Date.now();
+                products.unshift({ id: newId, name, category: cat, price: parseInt(price), img, isSold: false, targetLink: link });
+            }
+            saveData(); renderAdminTable(); renderFrontend(); resetForm();
+        }
+
+        function editProduct(id) {
+            let p = products.find(x => String(x.id) === String(id));
+            if(!p) return;
+            document.getElementById('editProductId').value = p.id;
+            document.getElementById('prodName').value = p.name;
+            document.getElementById('prodCat').value = p.category;
+            document.getElementById('prodPrice').value = p.price;
+            document.getElementById('prodImg').value = p.img;
+            document.getElementById('prodLink').value = p.targetLink || '';
+            document.getElementById('formTitle').innerText = 'Edit Akun';
+            document.getElementById('btnSaveProd').innerText = 'Update';
+            document.getElementById('btnCancelEdit').classList.remove('hidden');
+        }
+
+        function resetForm() {
+            document.getElementById('editProductId').value = '';
+            document.getElementById('prodName').value = '';
+            document.getElementById('prodPrice').value = '';
+            document.getElementById('prodImg').value = '';
+            document.getElementById('prodCat').value = '';
+            document.getElementById('prodLink').value = '';
+            document.getElementById('formTitle').innerText = 'Tambah Akun Baru';
+            document.getElementById('btnSaveProd').innerText = 'Simpan';
+            document.getElementById('btnCancelEdit').classList.add('hidden');
+        }
+
+        // --- CHECKOUT LOGIC ---
+        function openCheckout(id) {
+            selectedProduct = products.find(p => String(p.id) === String(id));
+            if(!selectedProduct) return;
+            document.getElementById('coImg').src = selectedProduct.img;
+            document.getElementById('coCat').innerText = selectedProduct.category;
+            document.getElementById('coName').innerText = selectedProduct.name;
+            document.getElementById('coPrice').innerText = formatRp(selectedProduct.price);
+            document.getElementById('coQty').value = 1;
+            calculateTotal(); openModal('checkoutModal');
+        }
+
+        function updateQty(change) {
+            let input = document.getElementById('coQty');
+            let val = parseInt(input.value) + change;
+            if(val < 1) val = 1;
+            input.value = val;
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            if(!selectedProduct) return;
+            let qty = parseInt(document.getElementById('coQty').value) || 1;
+            let totalEl = document.getElementById('coTotal');
+            totalEl.innerText = formatRp(selectedProduct.price * qty);
+            
+            const color = document.body.classList.contains('admin-mode') ? '#cbd5e1' : '#00e5ff';
+            gsap.fromTo(totalEl, { scale: 1.1, color: color }, { scale: 1, color: '#ffffff', duration: 0.2, ease: "power1.out" });
+        }
+
+        function fireOptimizedMoneyRain() {
+            const container = document.body;
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            const emojis = ['💵', '💸', '💰'];
+            const particleCount = isMobile ? 25 : 40; 
+
+            for(let i = 0; i < particleCount; i++) {
+                let p = document.createElement('div');
+                p.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                p.className = 'fixed z-[9999] pointer-events-none transform-gpu will-change-transform'; 
+                p.style.fontSize = isMobile ? (Math.random() * 15 + 15) + 'px' : (Math.random() * 20 + 20) + 'px';
+                p.style.left = Math.random() * w + 'px';
+                p.style.top = '-50px';
+                container.appendChild(p);
+
+                gsap.to(p, {
+                    y: h + 100,
+                    x: `+=${Math.random() * 100 - 50}`,
+                    rotation: Math.random() * 360,
+                    duration: Math.random() * 1.5 + 1.2,
+                    ease: "none", 
+                    onComplete: () => p.remove()
+                });
+            }
+        }
+
+        function processCheckout() {
+            if(!selectedProduct || !selectedProduct.targetLink) {
+                return showAlert("Maaf, link pembayaran untuk produk ini belum tersedia.");
+            }
+            closeModal('checkoutModal');
+            fireOptimizedMoneyRain();
+            setTimeout(() => { window.open(selectedProduct.targetLink, '_blank'); }, 1500);
+        }
+
+        window.onload = () => renderFrontend();
+    </script>
+</body>
+</html>
+
